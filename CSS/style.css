@@ -1,0 +1,342 @@
+/* =========================
+        ESTILO GENERAL
+========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: #ff0061;
+    color: #535353;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.pagina {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================
+          CABECERA
+========================= */
+#cabecera {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 35px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.contenido-cabecera {
+    font-size: 15px;
+    font-weight: normal;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 25px;
+    font-size: 14px;
+    min-width: 0;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+nav:hover a {
+    color: #535353;
+}
+
+/* =========================
+           INTRO
+========================= */
+.intro {
+    max-width: 960px;
+    margin: 0 auto 35px;
+    padding: 65px 35px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    min-width: 0;
+}
+.texto-intro {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+.antetitulo {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+.intro h1 {
+    font-size: 55px;
+    line-height: .9;
+    letter-spacing: -3px;
+    font-weight: 900;
+    overflow-wrap: break-word;
+}
+.intro p:not(.antetitulo) {
+    margin-top: 40px;
+    max-width: 350px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.imagen-intro {
+    display: block;
+    width: 500px;
+    max-width: 55%;
+    height: auto;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+/* =========================
+          GALERÍA
+========================= */
+.galeria {
+    width: 100%;
+    background: white;
+    padding: 45px max(35px, calc((100% - 1200px)/2));
+}
+.galeria-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ff0061;
+}
+.galeria-titulo h2 {
+    font-size: 14px;
+    color: #535353;
+}
+.galeria-titulo span {
+    font-size: 11px;
+    color: #888;
+}
+
+/* =========================
+        CARTEL GANADOR
+========================= */
+.ganador {
+    width: 100%;
+    margin-bottom: 55px;
+}
+.cartel-ganador {
+    width: 100%;
+    margin: 0 auto;
+    padding: 35px;
+    background: #f3f3f3;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    overflow: hidden;
+}
+.cartel-ganador img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    transition: transform 300ms ease;
+}
+.cartel-ganador img:hover {
+    transform: scale(1.08);
+}
+.info-ganador {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+}
+.categoria {
+    color: #ff0061;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* =========================
+      TÍTULOS DE SECCIÓN
+========================= */
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ff0061;
+}
+.titulo-seccion h2 {
+    font-size: 14px;
+    color: #535353;
+}
+.titulo-seccion span {
+    font-size: 11px;
+    color: #888;
+}
+
+/* =========================
+    GALERÍA DE PROYECTOS
+========================= */
+.proyectos {
+    margin-bottom: 65px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 10px;
+    align-items: start;
+}
+.grid article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    color: #535353;
+    border: 3px solid #e5e5e5;
+    padding: 4px;
+    border-radius: 10px;
+}
+.grid article.finalista {
+    border-color: #ff0061;
+}
+.grid article img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 250ms ease;
+}
+.grid article:hover img {
+    transform: scale(1.05);
+}
+.cartel-info {
+    background: #f3f3f3;
+    padding: 12px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+}
+.categoria-cartel {
+    color: #ff0061;
+    font-size: 10px;
+    font-weight: bold;
+}
+.autor {
+    text-align: right;
+    margin-left: auto;
+}
+
+/* =========================
+        PIE DE PÁGINA
+========================= */
+#pie {
+    padding: 35px;
+    color: white;
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+          PANTALLAS
+========================= */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #cabecera {
+        padding: 20px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        text-align: center;
+    }
+    .contenido-cabecera {
+        max-width: 100%;
+    }
+    nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+        font-size: 12px;
+    }
+    .intro {
+        margin: 0 20px 25px;
+        padding: 40px 20px;
+        flex-wrap: wrap;
+    }
+    .texto-intro {
+        width: 100%;
+    }
+    .intro h1 {
+        font-size: clamp(30px, 9vw, 45px);
+        line-height: .95;
+        letter-spacing: -2px;
+    }
+    .intro p:not(.antetitulo) {
+        margin-top: 25px;
+    }
+    .imagen-intro {
+        width: 220px;
+        max-width: 100%;
+    }
+    .galeria {
+        padding: 35px 20px;
+    }
+    .cartel-ganador {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 25px;
+    }
+    .cartel-ganador img {
+        width: 100%;
+        max-width: 100%;
+    }
+    .info-ganador {
+        width: 100%;
+        text-align: center;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .cartel-info {
+        padding: 10px 6px;
+        font-size: 10px;
+    }
+    .categoria-cartel {
+        font-size: 9px;
+    }
+    #pie {
+        padding: 25px;
+    }
+}
