@@ -48,7 +48,7 @@ nav a {
     text-decoration: none;
     white-space: nowrap;
 }
-nav:hover a {
+nav a:hover {
     color: #535353;
 }
 
@@ -78,17 +78,17 @@ nav:hover a {
     margin-bottom: 25px;
 }
 .intro h1 {
-    font-size: 55px;
+    font-size: 50px;
     line-height: .9;
     letter-spacing: -3px;
     font-weight: 900;
-    overflow-wrap: break-word;
 }
 .intro p:not(.antetitulo) {
-    margin-top: 40px;
+    margin-top: 30px;
     max-width: 350px;
     font-size: 14px;
     line-height: 1.5;
+    text-align: justify;
 }
 .imagen-intro {
     display: block;
@@ -96,7 +96,6 @@ nav:hover a {
     max-width: 55%;
     height: auto;
     flex-shrink: 0;
-    margin-right: 0;
 }
 
 /* =========================
@@ -105,25 +104,7 @@ nav:hover a {
 .galeria {
     width: 100%;
     background: white;
-    padding: 45px max(35px, calc((100% - 1200px)/2));
-}
-.galeria-titulo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-    gap: 15px;
-    flex-wrap: wrap;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #ff0061;
-}
-.galeria-titulo h2 {
-    font-size: 14px;
-    color: #535353;
-}
-.galeria-titulo span {
-    font-size: 11px;
-    color: #888;
+    padding: 45px max(35px, calc((100% - 1200px)/2)) 25px;
 }
 
 /* =========================
@@ -138,6 +119,7 @@ nav:hover a {
     margin: 0 auto;
     padding: 35px;
     background: #f3f3f3;
+    border-radius: 10px;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -148,18 +130,20 @@ nav:hover a {
 .cartel-ganador img {
     display: block;
     width: 100%;
-    max-width: 500px;
+    max-width: 450px;
     height: auto;
     transition: transform 300ms ease;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
 }
 .cartel-ganador img:hover {
-    transform: scale(1.08);
+    transform: scale(1.03);
 }
 .info-ganador {
     flex: 0 1 auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     font-size: 12px;
 }
 .categoria {
@@ -167,11 +151,17 @@ nav:hover a {
     font-size: 18px;
     font-weight: bold;
 }
+.info-ganador p {
+    color: #535353;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.2;
+}
 
 /* =========================
       TÍTULOS DE SECCIÓN
 ========================= */
-.titulo-seccion {
+.titulo-seccion, .galeria-titulo {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -181,11 +171,11 @@ nav:hover a {
     margin-bottom: 20px;
     border-bottom: 1px solid #ff0061;
 }
-.titulo-seccion h2 {
+.titulo-seccion h2, .galeria-titulo h2 {
     font-size: 14px;
     color: #535353;
 }
-.titulo-seccion span {
+.titulo-seccion span, .galeria-titulo span {
     font-size: 11px;
     color: #888;
 }
@@ -194,81 +184,85 @@ nav:hover a {
     GALERÍA DE PROYECTOS
 ========================= */
 .proyectos {
-    margin-bottom: 65px;
+    margin-bottom: 35px;
 }
 .grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 16px 10px;
-    align-items: start;
+    align-items: center;
 }
 .grid article {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    overflow: hidden;
     color: #535353;
     border: 3px solid #e5e5e5;
     padding: 4px;
     border-radius: 10px;
+
+/* 4 COLUMNAS */
+    width: calc(25% - 8px); 
+
+/* ZOOM */
+    transition: transform 250ms ease, border-color 100ms ease;
+    position: relative;
+    z-index: 1;
 }
-.grid article.finalista {
-    border-color: #ff0061;
-}
-.grid article img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 250ms ease;
-}
-.grid article:hover img {
+.grid article:hover {
     transform: scale(1.05);
+    z-index: 2;
+    border-color: #ff0061;
 }
 .cartel-info {
     background: #f3f3f3;
     padding: 12px 8px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 5px;
     font-size: 11px;
-}
-.categoria-cartel {
-    color: #ff0061;
-    font-size: 10px;
-    font-weight: bold;
-}
-.autor {
-    text-align: right;
-    margin-left: auto;
 }
 
 /* =========================
         PIE DE PÁGINA
 ========================= */
 #pie {
-    padding: 35px;
+    padding: 25px 35px;
     color: white;
     font-size: 11px;
-    font-style: italic;
     text-align: center;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     max-width: 1200px;
     margin: auto;
+}
+#pie a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+}
+#pie a:hover {
+    color: #535353;
 }
 
 /* =========================
           PANTALLAS
 ========================= */
+/* 3 COLUMNAS */
 @media (max-width: 900px) {
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .grid article {
+        width: calc(33.333% - 8px);
     }
 }
 
-@media (max-width: 600px) {
+/* 2 COLUMNAS */
+@media (max-width: 700px) {
+    .grid article {
+        width: calc(50% - 6px);
+    }
     #cabecera {
         padding: 20px;
         flex-direction: column;
@@ -285,15 +279,17 @@ nav:hover a {
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px 18px;
-        font-size: 12px;
     }
     .intro {
         margin: 0 20px 25px;
         padding: 40px 20px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
     }
     .texto-intro {
         width: 100%;
+        max-width: 100%;
+        text-align: justify;
     }
     .intro h1 {
         font-size: clamp(30px, 9vw, 45px);
@@ -302,18 +298,15 @@ nav:hover a {
     }
     .intro p:not(.antetitulo) {
         margin-top: 25px;
-    }
-    .imagen-intro {
-        width: 220px;
         max-width: 100%;
     }
-    .galeria {
-        padding: 35px 20px;
+    .imagen-intro {
+        margin: -5% 0;
+        width: 100%;
+        max-width: 300px;
     }
     .cartel-ganador {
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
         gap: 20px;
         padding: 25px;
     }
@@ -325,18 +318,34 @@ nav:hover a {
         width: 100%;
         text-align: center;
     }
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+}
+
+/* 1 COLUMNA */
+@media (max-width: 600px) {
+    .galeria {
+        padding: 35px 20px;
+    }
+    .grid article {
+        width: 100%;
     }
     .cartel-info {
         padding: 10px 6px;
         font-size: 10px;
     }
-    .categoria-cartel {
-        font-size: 9px;
-    }
     #pie {
         padding: 25px;
+    }
+}
+
+/* HOVER */
+@media (max-width: 900px) and (hover: hover) {
+    .grid article:hover {
+        transform: scale(1.03);
+    }
+}
+@media (hover: none) {
+    .grid article:hover {
+        transform: none;
+        border-color: #e5e5e5;
     }
 }
